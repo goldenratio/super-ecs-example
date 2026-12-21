@@ -4,29 +4,34 @@ import { World, Entity } from 'super-ecs';
 import { PositionComponent, RandomMovementComponent, SpriteComponent } from './components';
 import { PositionSystem, RandomMovementSystem, SpriteSystem } from './systems';
 
-const app = new Application({
-	width: 600,
-	height: 400,
-	backgroundColor: 0x1099bb,
-	resolution: window.devicePixelRatio || 1,
-	sharedTicker: true,
-  hello: true
-});
+const app = new Application();
 
-// @ts-ignore
-document.body.appendChild(app.view);
-const container = new Container();
-app.stage.addChild(container);
+async function start(): Promise<void> {
+	await app.init({
+		width: 600,
+		height: 400,
+		backgroundColor: 0x1099bb,
+		resolution: window.devicePixelRatio || 1,
+		sharedTicker: true,
+		hello: true,
+	});
 
-Assets.addBundle('assets', {
-  'p1': './assets/p1_front.png',
-  'p2': './assets/p2_front.png'
-});
+	document.body.appendChild(app.canvas);
+	const container = new Container();
+	app.stage.addChild(container);
 
-Assets.loadBundle('assets')
-  .then(() => init());
+	Assets.addBundle('assets', {
+		p1: './assets/p1_front.png',
+		p2: './assets/p2_front.png',
+	});
 
-function init(): void {
+	await Assets.loadBundle('assets');
+	init(container);
+}
+
+start().catch(console.error);
+
+function init(container: Container): void {
 	const world = new World();
 
 	// systems
@@ -39,12 +44,11 @@ function init(): void {
 	});
 
 	// game loop
-	app.ticker.add(deltaTime =>
+	app.ticker.add(ticker =>
 		world.update({
-			deltaTime,
-			// todo: find out below values
-			elapsedMS: 0,
-			lastTime: 0,
+			deltaTime: ticker.deltaTime,
+			elapsedMS: ticker.elapsedMS,
+			lastTime: ticker.lastTime,
 		})
 	);
 }
