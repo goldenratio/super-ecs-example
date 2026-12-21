@@ -1,6 +1,7 @@
-import { System, TickerDataLike } from 'super-ecs';
+import { System } from 'super-ecs';
 
 import { SpriteComponent, PositionComponent } from '../components';
+import type { TickerDataLike } from '../types';
 
 export class PositionSystem extends System {
 	update(tickerData: TickerDataLike): void {

@@ -1,6 +1,7 @@
-import { System, TickerDataLike } from 'super-ecs';
+import { System } from 'super-ecs';
 
 import { PositionComponent, RandomMovementComponent } from '../components';
+import type { TickerDataLike } from '../types';
 
 export class RandomMovementSystem extends System {
 	private readonly _stageWidth: number;
