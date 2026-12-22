@@ -1,47 +1,48 @@
-import { System, TickerDataLike } from 'super-ecs';
+import { System } from 'super-ecs';
 
 import { PositionComponent, RandomMovementComponent } from '../components';
+import type { TickerDataLike } from '../types';
 
 export class RandomMovementSystem extends System {
-	private readonly _stageWidth: number;
-	private readonly _stageHeight: number;
+  private readonly _stageWidth: number;
+  private readonly _stageHeight: number;
 
-	constructor(props = { width: 600, height: 400 }) {
-		super();
-		this._stageWidth = props.width;
-		this._stageHeight = props.height;
-	}
+  constructor(props = { width: 600, height: 400 }) {
+    super();
+    this._stageWidth = props.width;
+    this._stageHeight = props.height;
+  }
 
-	update(tickerData: TickerDataLike): void {
-		const entities = this.world.getEntities([PositionComponent.TYPE, RandomMovementComponent.TYPE]);
+  update(tickerData: TickerDataLike): void {
+    const entities = this.world.getEntities([PositionComponent.TYPE, RandomMovementComponent.TYPE]);
 
-		if (entities.length === 0) {
-			return;
-		}
+    if (entities.length === 0) {
+      return;
+    }
 
-		const { deltaTime } = tickerData;
-		entities.forEach(entity => {
-			const positionComponent = entity.getComponent<PositionComponent>(PositionComponent.TYPE);
-			const randomMovementComponent = entity.getComponent<RandomMovementComponent>(RandomMovementComponent.TYPE);
+    const { deltaTime } = tickerData;
+    entities.forEach(entity => {
+      const positionComponent = entity.getComponent<PositionComponent>(PositionComponent.TYPE);
+      const randomMovementComponent = entity.getComponent<RandomMovementComponent>(RandomMovementComponent.TYPE);
 
-			if (positionComponent && randomMovementComponent) {
-				const { speed, direction } = randomMovementComponent;
-				positionComponent.x += speed * direction * deltaTime;
-				positionComponent.y += speed * direction * deltaTime;
+      if (positionComponent && randomMovementComponent) {
+        const { speed, direction } = randomMovementComponent;
+        positionComponent.x += speed * direction * deltaTime;
+        positionComponent.y += speed * direction * deltaTime;
 
-				const stageWidth = this._stageWidth;
-				const stageHeight = this._stageHeight;
+        const stageWidth = this._stageWidth;
+        const stageHeight = this._stageHeight;
 
-				const offset = 92;
+        const offset = 92;
 
-				if (positionComponent.x < -offset) positionComponent.x = stageWidth + offset;
+        if (positionComponent.x < -offset) positionComponent.x = stageWidth + offset;
 
-				if (positionComponent.y < -offset) positionComponent.y = stageHeight + offset;
+        if (positionComponent.y < -offset) positionComponent.y = stageHeight + offset;
 
-				if (positionComponent.x > stageWidth + offset) positionComponent.x = -offset;
+        if (positionComponent.x > stageWidth + offset) positionComponent.x = -offset;
 
-				if (positionComponent.y > stageHeight + offset) positionComponent.y = -offset;
-			}
-		});
-	}
+        if (positionComponent.y > stageHeight + offset) positionComponent.y = -offset;
+      }
+    });
+  }
 }

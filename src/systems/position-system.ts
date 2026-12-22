@@ -1,22 +1,23 @@
-import { System, TickerDataLike } from 'super-ecs';
+import { System } from 'super-ecs';
 
 import { SpriteComponent, PositionComponent } from '../components';
+import type { TickerDataLike } from '../types';
 
 export class PositionSystem extends System {
-	update(tickerData: TickerDataLike): void {
-		const entities = this.world.getEntities([PositionComponent.TYPE, SpriteComponent.TYPE]);
-		if (entities.length === 0) {
-			return;
-		}
+  update(tickerData: TickerDataLike): void {
+    const entities = this.world.getEntities([PositionComponent.TYPE, SpriteComponent.TYPE]);
+    if (entities.length === 0) {
+      return;
+    }
 
-		entities.forEach(entity => {
-			const positionComponent = entity.getComponent<PositionComponent>(PositionComponent.TYPE);
-			const spriteComponent = entity.getComponent<SpriteComponent>(SpriteComponent.TYPE);
+    entities.forEach(entity => {
+      const positionComponent = entity.getComponent<PositionComponent>(PositionComponent.TYPE);
+      const spriteComponent = entity.getComponent<SpriteComponent>(SpriteComponent.TYPE);
 
-			if (positionComponent && spriteComponent) {
-				const { sprite } = spriteComponent;
-				sprite.position.set(positionComponent.x, positionComponent.y);
-			}
-		});
-	}
+      if (positionComponent && spriteComponent) {
+        const { sprite } = spriteComponent;
+        sprite.position.set(positionComponent.x, positionComponent.y);
+      }
+    });
+  }
 }
