@@ -34,6 +34,6 @@
   },
   "dependencies": {
     "pixi.js": "^8.23.0",
-    "super-ecs": "file:../super-ecs"
+    "super-ecs": "4.0.0"
   }
 }
